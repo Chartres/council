@@ -16,6 +16,10 @@ vi.mock('@/domain/stt', async (orig) => ({ ...(await orig<object>()), recordingS
 
 const { Talk } = await import('./Talk')
 
+/** Read-aloud starts after his first message (opening round is silent), so scenes start mid-session. */
+const past = (xs: Item[]): Item[] => [{ kind: 'user', text: 'Go on.' } as Item, ...xs]
+
+
 beforeEach(() => {
   vi.useFakeTimers()
   fake.reset()
@@ -37,7 +41,7 @@ function setup(start: Item[] = floors, opts: { streaming?: boolean } = {}) {
   const onNow = vi.fn()
   let items = start
   let streaming = opts.streaming ?? false
-  const view = () => <Talk on onChange={vi.fn()} items={items} streaming={streaming} onSay={onSay} onNow={onNow} />
+  const view = () => <Talk on onChange={vi.fn()} items={past(items)} streaming={streaming} onSay={onSay} onNow={onNow} />
   const r = render(view())
   fireEvent.click(screen.getByRole('button', { name: 'Start' }))
   const set = (next: { items?: Item[]; streaming?: boolean }) => {
@@ -112,7 +116,7 @@ describe('Voice bar', () => {
     set({ items: [{ kind: 'contribution', speaker: 'seneca', text: 'First point. Then', streaming: true }] })
     const [, , done, , started] = vi.mocked(tts.speak).mock.calls[0]!
     act(() => started!('gateway'))
-    expect(onNow).toHaveBeenLastCalledWith({ index: 0, text: 'First point.' })
+    expect(onNow).toHaveBeenLastCalledWith({ index: 1, text: 'First point.' })
     expect(screen.getByRole('status')).toHaveTextContent('Seneca, sentence 1 of 2')
     act(() => done!())
     expect(onNow).toHaveBeenLastCalledWith(null)
@@ -136,7 +140,7 @@ describe('Voice bar', () => {
     const onChange = vi.fn()
     let on = true
     let items: Item[] = []
-    const view = () => <Talk on={on} onChange={onChange} items={items} streaming={on} onSay={vi.fn()} />
+    const view = () => <Talk on={on} onChange={onChange} items={past(items)} streaming={on} onSay={vi.fn()} />
     const r = render(view())
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     items = [{ kind: 'contribution', speaker: 'seneca', text: 'First point. Then', streaming: true }]

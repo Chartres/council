@@ -47,7 +47,7 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-30 bg-ink-950/90 backdrop-blur"
+      className="sticky top-0 z-30 bg-ink-950"
       style={{ paddingTop: 'max(0px, env(safe-area-inset-top))' }}
     >
       <div className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 py-1">

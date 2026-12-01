@@ -19,6 +19,10 @@ vi.mock('@/domain/stt', async (orig) => ({ ...(await orig<object>()), recordingS
 
 const { Talk } = await import('./Talk')
 
+/** Read-aloud starts after his first message (opening round is silent), so scenes start mid-session. */
+const past = (xs: Item[]): Item[] => [{ kind: 'user', text: 'Go on.' } as Item, ...xs]
+
+
 beforeEach(() => {
   fake.reset()
   fake.primeMic.mockClear()
@@ -44,7 +48,8 @@ const roomFinishes = async () => {
   for (const call of vi.mocked(tts.speak).mock.calls) await act(async () => (call[2] as () => void)?.())
 }
 
-function setup(start: Item[] = [], opts: { streaming?: boolean; on?: boolean; timing?: boolean } = {}) {
+function setup(start: Item[] = [], opts: { streaming?: boolean; on?: boolean; timing?: boolean; opening?: boolean } = {}) {
+  const opening = opts.opening ?? false
   const onSay = vi.fn()
   const onChange = vi.fn()
   let items = start
@@ -55,7 +60,7 @@ function setup(start: Item[] = [], opts: { streaming?: boolean; on?: boolean; ti
     return (
       <>
         <div ref={setSlot} data-testid="slot" />
-        <Talk on={on} onChange={onChange} items={items} streaming={streaming} onSay={onSay} timing={opts.timing} slot={slot} />
+        <Talk on={on} onChange={onChange} items={opening ? items : past(items)} streaming={streaming} onSay={onSay} timing={opts.timing} slot={slot} />
       </>
     )
   }
@@ -72,6 +77,27 @@ const start = async () => {
   fireEvent.click(screen.getByTestId('voice-start'))
   await settle()
 }
+
+describe('The opening round is not read aloud (Pavol, 22 Nov)', () => {
+  it('reads nothing before his first message, then reads the answer to it', async () => {
+    const { set } = setup([], { streaming: true, opening: true })
+    await start()
+    await set({ items: [
+      { kind: 'facilitator', text: 'Welcome. Here is the question.' } as Item,
+      { kind: 'contribution', speaker: 'drucker', text: 'Start with who would come.' } as Item,
+      { kind: 'floor', question: 'Where do you start?' } as Item,
+    ], streaming: false })
+    expect(spoken()).toEqual([])
+    await set({ items: [
+      { kind: 'facilitator', text: 'Welcome. Here is the question.' } as Item,
+      { kind: 'contribution', speaker: 'drucker', text: 'Start with who would come.' } as Item,
+      { kind: 'floor', question: 'Where do you start?' } as Item,
+      { kind: 'user', text: 'With the regulars.' } as Item,
+      { kind: 'contribution', speaker: 'drucker', text: 'Then ask them.' } as Item,
+    ] })
+    expect(spoken().map(([t]) => t)).toEqual(['Then ask them.'])
+  })
+})
 
 describe('The floor: his turn is record → text → correct → send', () => {
   it('opens the mic inside the Start tap, and says in words what the mic is doing', async () => {
