@@ -354,6 +354,12 @@ export function Talk({
       chunk.current = null
       return
     }
+    // The opening round (welcome, first statements, first floor question) is read on screen,
+    // not aloud: reading starts with the answer to his first message (Pavol, 22 Nov).
+    if (!items.some((it) => it.kind === 'user')) {
+      handled.current = items.length
+      return
+    }
     for (let i = handled.current; i < items.length; i++) {
       const it = items[i]!
       if (skipping.current) {

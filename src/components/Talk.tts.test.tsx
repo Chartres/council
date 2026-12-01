@@ -12,6 +12,10 @@ vi.mock('@/domain/capture', async (orig) => ({ ...(await orig<object>()), openCa
 
 const { Talk } = await import('./Talk')
 
+/** Read-aloud starts after his first message (opening round is silent), so scenes start mid-session. */
+const past = (xs: Item[]): Item[] => [{ kind: 'user', text: 'Go on.' } as Item, ...xs]
+
+
 // Talk against the real tts queue: only the network, the player and the mic are fakes.
 
 class Player {
@@ -60,7 +64,7 @@ const lines = () => player().srcs.filter((s) => s.startsWith('blob:'))
 describe('Talk with the real speaker queue', () => {
   it('unlocks the shared player in the tap, and Cut in silences the line still downloading', async () => {
     let items: Item[] = []
-    const view = () => <Talk on onChange={() => {}} items={items} streaming onSay={() => {}} />
+    const view = () => <Talk on onChange={() => {}} items={past(items)} streaming onSay={() => {}} />
     const { rerender } = render(view())
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     // Synchronously inside the tap, on the element every line will use.
@@ -99,7 +103,7 @@ describe('Talk on iPhone when the gateway cannot speak a line', () => {
   })
 
   const start = (items: Item[]) => {
-    const view = (it: Item[]) => <Talk on onChange={() => {}} items={it} streaming={false} onSay={() => {}} />
+    const view = (it: Item[]) => <Talk on onChange={() => {}} items={past(it)} streaming={false} onSay={() => {}} />
     const r = render(view([]))
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     synth.speak.mockClear() // the unlocking tap's silent line
@@ -154,7 +158,7 @@ describe('Talk on iPhone, review 15 Nov', () => {
     ios = true
     let call = 0
     vi.stubGlobal('fetch', vi.fn(() => (++call === 1 ? failed() : Promise.resolve(audio()))))
-    const view = (it: Item[]) => <Talk on onChange={() => {}} items={it} streaming={false} onSay={() => {}} />
+    const view = (it: Item[]) => <Talk on onChange={() => {}} items={past(it)} streaming={false} onSay={() => {}} />
     const r = render(view([]))
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     const before = lines().length // the player lives for the page: earlier tests' lines are on it
@@ -170,7 +174,7 @@ describe('Talk on iPhone, review 15 Nov', () => {
     ios = true
     vi.stubGlobal('fetch', vi.fn(failed))
     const onSay = vi.fn()
-    const view = (it: Item[]) => <Talk on onChange={() => {}} items={it} streaming={false} onSay={onSay} />
+    const view = (it: Item[]) => <Talk on onChange={() => {}} items={past(it)} streaming={false} onSay={onSay} />
     const r = render(view([]))
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     await flush()
