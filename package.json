@@ -13,7 +13,8 @@
     "e2e": "playwright test",
     "typecheck": "tsc -b --noEmit",
     "stub": "node scripts/stub-gateway.mjs",
-    "walk": "node scripts/walkthrough.mjs"
+    "walk": "node scripts/walkthrough.mjs",
+    "tour": "node scripts/tour.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.107.0",

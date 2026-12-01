@@ -12,3 +12,4 @@ test-results/
 .vite/
 *.tsbuildinfo
 dist-e2e-auth/
+.tmp/
