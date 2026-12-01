@@ -44,6 +44,9 @@ function Shell() {
   const { view, gate, isAdmin } = useCouncil()
   useEffect(() => {
     track('page_view', { view })
+    // A new screen opens at its top, not at the old screen's scroll (the conversation opened
+    // 235 px down after a scrolled intake, its question behind the floor; tour, 1 Dec).
+    window.scrollTo(0, 0)
   }, [view])
   // What's new: once per version, on the start screen only (src/app/whatsNew.ts).
   useWhatsNew({ view, gate })
