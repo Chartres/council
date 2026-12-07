@@ -1,43 +1,25 @@
-# Flywheel Standard — canonical CI gate (Flywheel Standard §2), stamped from
-# flywheel/docs/standards/ci.template.yml. Blocks only on truth: typecheck, test, build, e2e.
-# Deploy is NOT here: Cloudflare Pages' Git integration builds and deploys main (hub
-# `connect-pages`), so the analytics bundle guard (flywheel scripts/check-analytics.mjs) has no
-# dist of ours to check; flywheel's daily live probe reads the deployed bundle instead.
+# Calls the shared flywheel web gate (github.com/Chartres/flywheel-ci): the Ubuntu image,
+# Playwright install and guards change there, once, for every product.
+# Deploy is not here: Cloudflare Pages' Git integration builds and deploys main (hub `connect-pages`).
 name: CI
 on:
   push:
   pull_request:
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
-
 jobs:
   gate:
-    runs-on: ubuntu-latest
+    uses: Chartres/flywheel-ci/.github/workflows/web-gate.yml@main
+    secrets: inherit
+  # What's new: plain words and light, self-contained HTML animations (flywheel docs/standards/whats-new.md)
+  whats-new:
+    needs: gate
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      # What's new: plain words and light, self-contained HTML animations (flywheel docs/standards/whats-new.md)
       - run: node scripts/check-whats-new.mjs whats-new.json --public public
       - run: node --test scripts/check-whats-new.test.mjs
-      - name: Build
-        run: npm run build
-        env:
-          VITE_GATEWAY_URL: ${{ secrets.VITE_GATEWAY_URL }}
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-      # E2E runs against the stub gateway (scripts/stub-gateway.mjs) — no key, no model.
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 7
