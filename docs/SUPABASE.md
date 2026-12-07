@@ -1,5 +1,11 @@
 # Supabase setup — Mastermind Council
 
+> **Schema history lives in the hub.** This app's tables are in the shared Supabase project
+> flywheel-core (`chgwirzbpspoaoposuwg`), whose only schema history is Chartres/flywheel
+> `supabase/migrations/` (the state on 2026-12-07 is `20261207200000_baseline.sql`). The SQL below
+> is history: do not run it. A schema change is a new file there, applied by the hub's
+> "Apply a database migration" workflow, which Pavol approves.
+
 **Not applied by this repo.** An integrator with the project's credentials runs the SQL below
 once, sets the two env vars, and fixes the auth identity. Until then the app works anonymously
 with localStorage-only history (`src/domain/ideas.ts`).
