@@ -26,16 +26,25 @@ describe('PasswordPanel', () => {
   it('offers sign-in by email as a second way in, and opens it there', () => {
     render(<PasswordPanel />)
     expect(screen.getByTestId('password-vs-account')).toHaveTextContent('you do not need the password')
-    fireEvent.click(screen.getByRole('button', { name: 'Have an account? Sign in' }))
+    fireEvent.click(screen.getByRole('button', { name: 'No password? Ask with your email' }))
     expect(screen.getByLabelText('Email')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Send link' })).toBeInTheDocument()
+  })
+
+  // Walk of 6 Dec: 17 of 20 visitors left at the door; the only way in without the password
+  // was labelled for people who already had an account. Signing in is also how to ask (#39).
+  it('tells someone without a password to ask with their email, and what happens next', () => {
+    render(<PasswordPanel />)
+    fireEvent.click(screen.getByRole('button', { name: 'No password? Ask with your email' }))
+    expect(screen.getByRole('heading', { name: 'Ask with your email' })).toBeInTheDocument()
+    expect(screen.getByTestId('sign-in-panel')).toHaveTextContent('Pavol is told and lets you in')
   })
 
   it('signed in and still at the door (the sign-in was refused), it offers the password, not a second sign-in', () => {
     auth.user = { id: 'u', email: 'eyal@test.dravec.org' }
     render(<PasswordPanel />)
     expect(screen.getByTestId('password-vs-account')).toHaveTextContent('signed in as eyal@test.dravec.org')
-    expect(screen.queryByRole('button', { name: 'Have an account? Sign in' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'No password? Ask with your email' })).toBeNull()
   })
 
   // Pavol, 17 Nov: new registrations wait for his approval.
@@ -48,7 +57,7 @@ describe('PasswordPanel', () => {
       'Pavol has been told that new@test.dravec.org would like to join. You will get in as soon as he approves. If you have the council password, you can enter it below.',
     )
     expect(screen.getByLabelText('Password')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Have an account? Sign in' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'No password? Ask with your email' })).toBeNull()
     expect(screen.queryByTestId('password-vs-account')).toBeNull()
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Check again' })))
     expect(council.checkAgain).toHaveBeenCalledOnce()

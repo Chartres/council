@@ -33,7 +33,7 @@ test.beforeEach(async ({ request }) => {
 test('a new person signs in at the door, waits for approval, and gets in after Check again', async ({ page, request }) => {
   await page.goto(APP)
   const door = page.getByTestId('password-panel')
-  await door.getByRole('button', { name: 'Have an account? Sign in' }).click()
+  await door.getByRole('button', { name: 'No password? Ask with your email' }).click()
   await door.getByLabel('Email').fill(NEW.email)
   await door.getByRole('button', { name: 'Send link' }).click()
   const { code } = (await (await request.get(`${SB}/__otp?email=${NEW.email}`)).json()) as { code: string }
@@ -43,7 +43,7 @@ test('a new person signs in at the door, waits for approval, and gets in after C
   await expect(page.getByRole('heading', { name: 'Waiting for approval' })).toBeVisible({ timeout: 20_000 })
   await expect(page.getByTestId('approval-waiting')).toContainText(`Pavol has been told that ${NEW.email} would like to join.`)
   await expect(door.getByLabel('Password', { exact: true })).toBeVisible()
-  await expect(door.getByRole('button', { name: 'Have an account? Sign in' })).toHaveCount(0)
+  await expect(door.getByRole('button', { name: 'No password? Ask with your email' })).toHaveCount(0)
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(0)
   for (const name of ['Check again', 'Sign out']) {
     const box = await door.getByRole('button', { name }).boundingBox()
