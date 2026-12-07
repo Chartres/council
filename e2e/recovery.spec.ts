@@ -47,7 +47,7 @@ test('a new laptop: sign in from the door with the emailed code, no beta passwor
   await expect(page.getByTestId('password-vs-account')).toContainText('not your account sign-in')
 
   // From the door → email → the panel asks for the code, never a password.
-  await door.getByRole('button', { name: 'Have an account? Sign in' }).click()
+  await door.getByRole('button', { name: 'No password? Ask with your email' }).click()
   await door.getByLabel('Email').fill(EYAL.email)
   await door.getByRole('button', { name: 'Send link' }).click()
   const code = door.getByLabel('Code from the email')
@@ -86,9 +86,9 @@ test('the door at phone width offers the account sign-in', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(APP)
   const door = page.getByTestId('password-panel')
-  await door.getByRole('button', { name: 'Have an account? Sign in' }).click()
+  await door.getByRole('button', { name: 'No password? Ask with your email' }).click()
   await expect(door.getByLabel('Email')).toBeVisible()
-  const box = await door.getByRole('button', { name: 'Have an account? Sign in' }).boundingBox()
+  const box = await door.getByRole('button', { name: 'No password? Ask with your email' }).boundingBox()
   expect(box!.height).toBeGreaterThanOrEqual(44)
   await page.screenshot({ path: `${SHOTS}/recovery-door-sign-in-phone.png`, fullPage: true })
 })

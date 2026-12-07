@@ -83,9 +83,16 @@ export function PasswordPanel() {
         {configured && !user && (
           <>
             <button type="button" onClick={() => setSignIn((s) => !s)} aria-expanded={signIn} className="text-btn -ml-3 mt-2 px-3">
-              Have an account? Sign in
+              No password? Ask with your email
             </button>
-            {signIn && <SignInPanel title="Sign in" reason="We email you a link and a six-digit code." />}
+            {/* Walk of 6 Dec: 17 of 20 visitors left here. Signing in is also how to ask: a new
+                account waits for Pavol's approval and he is told (#39). */}
+            {signIn && (
+              <SignInPanel
+                title="Ask with your email"
+                reason="We email you a link and a six-digit code. New here? Once you are signed in, Pavol is told and lets you in when he approves."
+              />
+            )}
           </>
         )}
         <form

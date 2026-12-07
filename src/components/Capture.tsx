@@ -24,7 +24,7 @@ export function micProblem(reason: string): string {
   switch (reason) {
     case 'not-allowed':
     case 'denied':
-      return 'The microphone is blocked for this site. Allow it in the address bar or in your settings, then tap again.'
+      return 'The microphone is blocked for this site. Allow it in the address bar or in your settings, then tap again. Or type your answer.'
     case 'audio-capture':
     case 'no_mic':
       return `No microphone found on this device. ${KEYBOARD}`

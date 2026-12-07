@@ -1,3 +1,4 @@
+import { SttError } from '@/domain/stt'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -165,6 +166,15 @@ describe('IntakeScreen: tap and talk', () => {
     fireEvent.change(goal(), { target: { value: 'Decide whether to pilot the premium tier' } })
     fireEvent.click(screen.getByRole('button', { name: 'Bring it to the group' }))
     expect(begin).toHaveBeenCalledWith(expect.objectContaining({ goal: 'Decide whether to pilot the premium tier' }))
+  })
+
+  // Walk of 6 Dec: a refused mic left only "allow it in your settings". Typing is the way on.
+  it('a refused mic says she can type, and puts the cursor in the field', async () => {
+    fake.state.reject = new SttError('denied')
+    render(<IntakeScreen />)
+    await act(async () => fireEvent.click(mic()))
+    expect(screen.getByTestId('mic-problem')).toHaveTextContent('Or type your answer')
+    expect(document.activeElement).toBe(goal())
   })
 
   it('Next question moves the same open mic to the next empty field', async () => {

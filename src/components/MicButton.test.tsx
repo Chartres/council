@@ -113,6 +113,7 @@ describe('MicButton: the state in words, at once', () => {
     render(<Field />)
     await open()
     expect(screen.getByRole('alert')).toHaveTextContent('The microphone is blocked for this site.')
+    expect(screen.getByRole('alert')).toHaveTextContent('Or type your answer')
     expect(analytics.keyAction).toHaveBeenCalledWith('mic_failed', { engine: 'mic', reason: 'denied' })
     expect(mic()).toHaveTextContent('Tap and talk')
 

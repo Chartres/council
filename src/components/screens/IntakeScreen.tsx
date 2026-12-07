@@ -70,7 +70,10 @@ export function IntakeScreen() {
   const fileInput = useRef<HTMLInputElement>(null)
   const latest = useRef(answers)
   latest.current = answers
-  const cap = useCapture()
+  // A refused mic is not the end of the question: the cursor goes to the field she was to speak into.
+  const cap = useCapture({
+    onFail: (reason) => reason === 'denied' && document.getElementById(`f-${currentField(voice) ?? 'goal'}`)?.focus(),
+  })
   // The field being spoken into; none once the mic is closed (or never opened).
   const field = cap.recording ? currentField(voice) : null
 
