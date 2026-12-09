@@ -1,0 +1,8 @@
+# Paths the app routes itself (src/app/CouncilContext.tsx VIEW_PATH, /start, the /c/:id deep link).
+# public/404.html makes Cloudflare Pages answer unknown paths with 404, so each needs its rewrite here.
+/journal  /  200
+/quick    /  200
+/ideas    /  200
+/privacy  /  200
+/start    /  200
+/c/*      /  200
