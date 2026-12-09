@@ -32,7 +32,7 @@ import { fetchUsage, type Usage } from '@/domain/usage'
 // verdict lives on at `/quick` with its session screen and "My ideas".
 export type View = 'start' | 'intake' | 'conversation' | 'journal' | 'home' | 'session' | 'ideas' | 'privacy' | 'notfound'
 
-const VIEW_PATH: Partial<Record<View, string>> = {
+export const VIEW_PATH: Partial<Record<View, string>> = {
   start: '/',
   journal: '/journal',
   home: '/quick',
