@@ -6,7 +6,7 @@
 > inspired by Peter Drucker, Steve Jobs and Andy Grove with Socrates (the Business roster). A
 > neutral facilitator runs the session. It ends in a journal entry you keep: the decision, its
 > reasoning and assumptions, and one next action with an optional dated commitment and email
-> reminder. In private beta in October 2026: the app asks for a password.
+> reminder. In private beta: the app asks for a password, or a sign-in Pavol has approved.
 > The reading pages under /on/ and /advisers/ are open to everyone.
 
 ## What is different
@@ -36,7 +36,8 @@
 - No medical, legal or financial advice. The council refuses hate, self-harm and medical
   requests and offers no religious absolution.
 - Not affiliated with any Montessori organisation or estate.
-- No paid plan yet. Anonymous visitors get one session; signed-in free accounts have daily limits.
+- No paid plan yet. Past the beta password, anonymous visitors get one session; signed-in free
+  accounts have daily limits.
 - What is stored and for how long: https://council.dravec.org/privacy
 
 ## Links
