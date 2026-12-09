@@ -279,7 +279,7 @@ this file's one-liner equal to the rosters. After changing the device drawing or
 WRITE_ASSETS=1 npx vitest run scripts/device-asset.test.mjs   # public/device.svg, device-tile.svg, favicon.svg
 node ../flywheel/scripts/og-image.mjs --name "Mastermind Council" --tagline "Ten thinkers debate your idea, then give a verdict" \
   --url council.dravec.org --icon public/device-tile.svg --out public/og.png \
-  --bg "#100e0b" --fg "#f8f5ee" --accent "#e0b263" --note "free · no account for the first session"
+  --bg "#100e0b" --fg "#f8f5ee" --accent "#e0b263" --note "free · private beta, by password"
 ```
 
 ## Content rules (legal record, not style)

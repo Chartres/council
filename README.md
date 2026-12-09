@@ -4,7 +4,9 @@ Bring an idea — a business, a project, a decision you keep turning over. A cou
 thinkers debates it among themselves for a few rounds, then returns a verdict and one next
 action. Answer back and the debate continues.
 
-**https://council.dravec.org** · free · no account for the first session
+**https://council.dravec.org** · free · private beta: the app opens on a password door. No
+password? Ask for one with your email on that screen. The reading pages under `/on/` and
+`/advisers/` are open to everyone.
 
 Ten advisers, up to four at a time. Classics: Socrates, Marcus Aurelius and Seneca sit by default;
 Buddha, Confucius, Benjamin Franklin and Maria Montessori are available. Business: simulations

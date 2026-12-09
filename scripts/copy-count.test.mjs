@@ -35,3 +35,13 @@ describe('the adviser count in static copy', () => {
     expect(ADVISER_COUNT).toBeGreaterThan(0)
   })
 })
+
+// The app opens on the beta password door (src/App.tsx, PasswordPanel). Public copy must not
+// promise a first session without one; drop this when the door goes.
+describe('public copy matches the password door', () => {
+  it('no file promises a session without an account', () => {
+    for (const f of ['README.md', 'AGENTS.md', 'index.html', 'public/llms.txt', 'public/how-it-works/index.html']) {
+      expect(read(f), f).not.toMatch(/no account (for the first session|needed)/i)
+    }
+  })
+})
